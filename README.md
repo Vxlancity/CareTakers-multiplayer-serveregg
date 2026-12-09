@@ -9,12 +9,12 @@
 [![Players](https://img.shields.io/badge/players-2%20(beta)-8957e5)](#-limits)
 [![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)](#-what-the-egg-does)
 
-[What it does](#-what-the-egg-does) · [Play](#-play) · [The mod](#-the-mod-lives-in-another-repo) · [Limits](#-limits) · [Help](#-help)
+[What it does](#-what-the-egg-does) · [Join by IP](#-join-by-ip-no-steam-invite-needed) · [Play](#-play) · [The mod](#-the-mod-lives-in-another-repo) · [Limits](#-limits) · [Help](#-help)
 
 </div>
 
 > [!IMPORTANT]
-> The Last Caretaker has **no dedicated server**. It is a single-player Steam game, and the co-op comes from a mod. So this egg does not start a game server binary. It runs a **full Steam copy of the game with the Caretakers Multiplayer mod on the server**, and that copy is the host in the session.
+> The Last Caretaker has **no dedicated server**. It is a single-player Steam game, and the co-op comes from a mod. So this egg does not start a game server binary. It runs a **full copy of the game with the Caretakers Multiplayer mod on the server**, and that copy is the host in the session.
 
 > [!NOTE]
 > The egg file is not published yet. The text below describes what the egg does. The files land here as soon as they work.
@@ -23,12 +23,25 @@
 
 | Step | Action |
 |:--:|---|
-| 1 | **Installs the game.** Downloads The Last Caretaker into the server's file storage with SteamCMD. The server needs a Steam account that owns the game. |
+| 1 | **Installs the game.** Downloads The Last Caretaker into the server's file storage with SteamCMD. SteamCMD needs a Steam account that owns the game — that check stays, and this egg does not skip it. If you already have the game files on the node, point the egg at that folder instead. |
 | 2 | **Installs the mod.** Puts UE4SS v4.0.0 into `Voyage\Binaries\Win64`, then the mod from [Bemno's releases](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest) into `Voyage\Binaries\Win64\ue4ss\Mods\CoopSync`. You choose the mod version in a variable, so host and guest can match. |
 | 3 | **Starts the host.** Launches the game with Proton/Wine on a virtual display and keeps it running as the co-op host. |
 | 4 | **Stays up.** Restarts the game when it closes or crashes. The console shows the game and mod output. |
 | 5 | **Keeps the world.** The save folder stays on the server, so a restart does not lose the world. The mod also keeps a copy of the single-player saves, so a session never changes them. |
-| 6 | **Opens the ports.** UDP `47020` for the game and `47021` for finding hosts on the same network. Online play goes through Steam networking and needs no open port. |
+| 6 | **Opens the ports.** UDP `47020` for the game and `47021` for finding hosts on the same network. Guests can then join the server **by IP**, without a Steam invite. |
+
+## 🌐 Join by IP (no Steam invite needed)
+
+The mod connects players in three ways: through Steam, over the local network, or **directly by IP**. For a direct join nobody has to be Steam friends, and no Steam lobby is used.
+
+| What | Value |
+|---|---|
+| Host address | the server's public IP, or the LAN IP at home |
+| Game port | UDP `47020` |
+| Host finding in a LAN | UDP `47021` |
+| What the guest needs | the same mod version, and the game itself |
+
+Open both UDP ports in the panel firewall and at your hoster. A direct join does not use Steam's relay, so both ends must be reachable on UDP.
 
 ## 🎮 Play
 
@@ -65,14 +78,15 @@ The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug
 
 - A game panel that can import eggs: Pterodactyl 1.x/2.x or Pelican.
 - A Docker image that runs Windows games with Wine or Proton and a virtual display.
-- A Steam account that owns The Last Caretaker, and room for the game files on the node.
-- UDP `47020` and `47021` free, if you want LAN play.
+- The game. For a download, a Steam account that owns it; or game files you already have on the node.
+- UDP `47020` and `47021` free, if you want a join by IP or over LAN.
 
 ## ⚠️ Limits
 
 - **Beta.** 2 players. Expect bugs.
 - The game has no headless mode. The host runs the full game.
 - Host and guest must use the same mod version.
+- Every player needs a legal copy of the game. The egg connects players by IP; it does not remove Steam's check that a copy is owned.
 - The egg is young. Check the console after the first start.
 
 ## 🧾 Credits
