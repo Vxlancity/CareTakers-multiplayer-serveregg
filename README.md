@@ -4,6 +4,8 @@
 
 **A co-op host for The Last Caretaker that runs on a game server, not on your PC.**
 
+Made by [Vxlancity](https://github.com/Vxlancity), part of the Caretakers Multiplayer development team.
+
 [![Mod](https://img.shields.io/badge/mod-Caretakers%20Multiplayer%200.2.50-2ea44f?logo=github)](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest)
 [![Panel](https://img.shields.io/badge/panel-Pterodactyl%20%2F%20Pelican-1f6feb)](https://pterodactyl.io)
 [![Players](https://img.shields.io/badge/players-2%20(beta)-8957e5)](#-limits)
@@ -62,7 +64,7 @@ Linux with Steam and Proton is experimental: run `Caretakers-Multiplayer-Setup-0
 
 ## 🔗 The mod lives in another repo
 
-The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug reports are there.
+The mod is made by [Bemno](https://github.com/Bemno) with the development team. All code, releases and bug reports are there.
 
 **➡️ https://github.com/Bemno/Caretakers-Multiplayer**
 
@@ -94,8 +96,7 @@ The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug
 
 | Part | Who | License |
 |---|---|---|
-| Caretakers Multiplayer mod | [Bemno](https://github.com/Bemno) | GPL-3.0 |
-| Mod contributions ([Contributors](https://github.com/Bemno/Caretakers-Multiplayer#contributors)) | [Vxlancity](https://github.com/Vxlancity) — performance and robustness pass, mod sync, cable and boat fixes | GPL-3.0 |
+| Caretakers Multiplayer mod | [Bemno](https://github.com/Bemno) (maintainer) and the development team, including [Vxlancity](https://github.com/Vxlancity) | GPL-3.0 |
 | Linux launcher (AppImage) | [WeslieDE](https://github.com/WeslieDE) | - |
 | UE4SS v4.0.0 | [UE4SS team](https://github.com/UE4SS-RE/RE-UE4SS) | MIT |
 | This server egg | [Vxlancity](https://github.com/Vxlancity) | - |
@@ -107,6 +108,6 @@ Bugs about the **egg** → open an issue in this repo.
 
 <div align="center">
 
-<sub>Fan project. Not made by Bemno and not made by Channel37, the developers of The Last Caretaker.</sub>
+<sub>Fan project for the Caretakers Multiplayer mod. Not made by Channel37, the developers of The Last Caretaker.</sub>
 
 </div>
