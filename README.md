@@ -1,47 +1,95 @@
-# Caretakers Multiplayer - server egg
+<div align="center">
 
-An **egg** is an install script for a game panel, such as [Pterodactyl](https://pterodactyl.io) or Pelican. This repo is meant to run a co-op host for **The Last Caretaker** with the [Caretakers Multiplayer mod](https://github.com/Bemno/Caretakers-Multiplayer), so no player has to keep their own PC on to host.
+# 🚢 Caretakers Multiplayer · Server Egg
 
-> **Status: work in progress.** The egg file is not here yet. This page links to the mod and explains how a session works.
+**A co-op host for The Last Caretaker that runs on a game server, not on your PC.**
 
-## The mod lives in another repo
+[![Mod](https://img.shields.io/badge/mod-Caretakers%20Multiplayer%200.2.50-2ea44f?logo=github)](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest)
+[![Panel](https://img.shields.io/badge/panel-Pterodactyl%20%2F%20Pelican-1f6feb)](https://pterodactyl.io)
+[![Players](https://img.shields.io/badge/players-2%20(beta)-8957e5)](#-limits)
+[![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)](#-what-the-egg-does)
 
-The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug reports are there:
+[What it does](#-what-the-egg-does) · [Play](#-play) · [The mod](#-the-mod-lives-in-another-repo) · [Limits](#-limits) · [Help](#-help)
 
-**https://github.com/Bemno/Caretakers-Multiplayer**
+</div>
+
+> [!IMPORTANT]
+> The Last Caretaker has **no dedicated server**. It is a single-player Steam game, and the co-op comes from a mod. So this egg does not start a game server binary. It runs a **full Steam copy of the game with the Caretakers Multiplayer mod on the server**, and that copy is the host in the session.
+
+> [!NOTE]
+> The egg file is not published yet. The text below describes what the egg does. The files land here as soon as they work.
+
+## 📦 What the egg does
+
+| Step | Action |
+|:--:|---|
+| 1 | **Installs the game.** Downloads The Last Caretaker into the server's file storage with SteamCMD. The server needs a Steam account that owns the game. |
+| 2 | **Installs the mod.** Puts UE4SS v4.0.0 into `Voyage\Binaries\Win64`, then the mod from [Bemno's releases](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest) into `Voyage\Binaries\Win64\ue4ss\Mods\CoopSync`. You choose the mod version in a variable, so host and guest can match. |
+| 3 | **Starts the host.** Launches the game with Proton/Wine on a virtual display and keeps it running as the co-op host. |
+| 4 | **Stays up.** Restarts the game when it closes or crashes. The console shows the game and mod output. |
+| 5 | **Keeps the world.** The save folder stays on the server, so a restart does not lose the world. The mod also keeps a copy of the single-player saves, so a session never changes them. |
+| 6 | **Opens the ports.** UDP `47020` for the game and `47021` for finding hosts on the same network. Online play goes through Steam networking and needs no open port. |
+
+## 🎮 Play
+
+1. Install the mod on your own PC: download `Caretakers-Multiplayer-Setup-0.2.50.exe` from [Releases](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest) and run it.
+2. Windows may warn *Windows protected your PC*. Click **More info**, then **Run anyway**. The mod is free and not code signed.
+3. Start the game and click **Multiplayer**. Your mod version must equal the host's version.
+
+<details>
+<summary>Manual install (no installer)</summary>
+
+1. Install [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) into `Voyage\Binaries\Win64`.
+2. Extract `Caretakers-Multiplayer-0.2.50-manual.zip` into the game folder (the one with `Voyage.exe`) and let it merge the `Voyage` folder.
+3. Start the game and click **Multiplayer**.
+
+Linux with Steam and Proton is experimental: run `Caretakers-Multiplayer-Setup-0.2.50.AppImage` instead (made by WeslieDE).
+
+</details>
+
+## 🔗 The mod lives in another repo
+
+The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug reports are there.
+
+**➡️ https://github.com/Bemno/Caretakers-Multiplayer**
 
 | What | Where |
 |---|---|
-| Download (latest: 0.2.50, 9 Dec 2026) | [Releases](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest) |
-| Source code | [mod/CoopSync/Scripts](https://github.com/Bemno/Caretakers-Multiplayer/tree/main/mod/CoopSync/Scripts) |
-| Change log | [CHANGELOG.md](https://github.com/Bemno/Caretakers-Multiplayer/blob/main/CHANGELOG.md) |
-| Bugs, ideas, players to play with | [Discord](https://discord.gg/X2AnHgQB2X), [Issues](https://github.com/Bemno/Caretakers-Multiplayer/issues) |
+| Download | [Releases](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest) |
+| Source (plain Lua) | [`mod/CoopSync/Scripts`](https://github.com/Bemno/Caretakers-Multiplayer/tree/main/mod/CoopSync/Scripts) |
+| Change log | [`CHANGELOG.md`](https://github.com/Bemno/Caretakers-Multiplayer/blob/main/CHANGELOG.md) |
+| Bugs, ideas, players | [Discord](https://discord.gg/X2AnHgQB2X) · [Issues](https://github.com/Bemno/Caretakers-Multiplayer/issues) |
 | Contact | bemno@tutamail.com |
 
-## Install the mod on your own PC
+## ⚙️ Requirements
 
-1. Download `Caretakers-Multiplayer-Setup-<version>.exe` from the releases page and run it.
-2. Windows may say *Windows protected your PC*. Click **More info**, then **Run anyway**. The mod is free and not code signed.
-3. Start the game and click **Multiplayer**. Both players need the same mod version.
+- A game panel that can import eggs: Pterodactyl 1.x/2.x or Pelican.
+- A Docker image that runs Windows games with Wine or Proton and a virtual display.
+- A Steam account that owns The Last Caretaker, and room for the game files on the node.
+- UDP `47020` and `47021` free, if you want LAN play.
 
-Linux with Steam and Proton is experimental: run the `...AppImage` file instead.
+## ⚠️ Limits
 
-## How a co-op session works
+- **Beta.** 2 players. Expect bugs.
+- The game has no headless mode. The host runs the full game.
+- Host and guest must use the same mod version.
+- The egg is young. Check the console after the first start.
 
-- One player is the host. The host has the save file and runs the game.
-- The guest joins from the main menu and gets a copy of the host's save.
-- The mod syncs players, the boat, doors, items, power and building.
-- The game talks over Steam, or over LAN on UDP port 47020 (game) and 47021 (finding servers in the local network).
-- Beta: 2 players.
+## 🧾 Credits
 
-## What the egg will do
+| Part | Author | License |
+|---|---|---|
+| Caretakers Multiplayer mod | [Bemno](https://github.com/Bemno) | GPL-3.0 |
+| UE4SS v4.0.0 | [UE4SS team](https://github.com/UE4SS-RE/RE-UE4SS) | MIT |
+| This server egg | Vxlancity | - |
 
-1. Install the game and the mod on the server with Bemno's installer, so updates stay easy.
-2. Keep the game running as the host.
-3. Keep the save folder on the server, so a restart does not lose the world.
+## 💬 Help
 
-The files will appear here when they work. Nothing is published yet.
+Bugs and ideas about the **mod** → [Discord](https://discord.gg/X2AnHgQB2X) or [Issues](https://github.com/Bemno/Caretakers-Multiplayer/issues).
+Bugs about the **egg** → open an issue in this repo.
 
-## Not official
+<div align="center">
 
-This is a fan project. It is not made by Bemno and not by the developers of The Last Caretaker. The mod is licensed under GPL-3.0; see the [LICENSE](https://github.com/Bemno/Caretakers-Multiplayer/blob/main/LICENSE) in the mod repo.
+<sub>Fan project. Not made by Bemno and not made by Channel37, the developers of The Last Caretaker.</sub>
+
+</div>
