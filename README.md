@@ -9,7 +9,7 @@
 [![Players](https://img.shields.io/badge/players-2%20(beta)-8957e5)](#-limits)
 [![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)](#-what-the-egg-does)
 
-[What it does](#-what-the-egg-does) · [Join by IP](#-join-by-ip-no-steam-invite-needed) · [Play](#-play) · [The mod](#-the-mod-lives-in-another-repo) · [Limits](#-limits) · [Help](#-help)
+[What it does](#-what-the-egg-does) · [Join by IP](#-join-by-ip-no-steam-invite-needed) · [Play](#-play) · [The mod](#-the-mod-lives-in-another-repo) · [Credits](#-credits) · [Limits](#-limits) · [Help](#-help)
 
 </div>
 
@@ -71,6 +71,7 @@ The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug
 | Download | [Releases](https://github.com/Bemno/Caretakers-Multiplayer/releases/latest) |
 | Source (plain Lua) | [`mod/CoopSync/Scripts`](https://github.com/Bemno/Caretakers-Multiplayer/tree/main/mod/CoopSync/Scripts) |
 | Change log | [`CHANGELOG.md`](https://github.com/Bemno/Caretakers-Multiplayer/blob/main/CHANGELOG.md) |
+| Contributors | [`Contributors`](https://github.com/Bemno/Caretakers-Multiplayer#contributors) |
 | Bugs, ideas, players | [Discord](https://discord.gg/X2AnHgQB2X) · [Issues](https://github.com/Bemno/Caretakers-Multiplayer/issues) |
 | Contact | bemno@tutamail.com |
 
@@ -91,11 +92,13 @@ The mod is made by [Bemno](https://github.com/Bemno). All code, releases and bug
 
 ## 🧾 Credits
 
-| Part | Author | License |
+| Part | Who | License |
 |---|---|---|
 | Caretakers Multiplayer mod | [Bemno](https://github.com/Bemno) | GPL-3.0 |
+| Mod contributions ([Contributors](https://github.com/Bemno/Caretakers-Multiplayer#contributors)) | [Vxlancity](https://github.com/Vxlancity) — performance and robustness pass, mod sync, cable and boat fixes | GPL-3.0 |
+| Linux launcher (AppImage) | [WeslieDE](https://github.com/WeslieDE) | - |
 | UE4SS v4.0.0 | [UE4SS team](https://github.com/UE4SS-RE/RE-UE4SS) | MIT |
-| This server egg | Vxlancity | - |
+| This server egg | [Vxlancity](https://github.com/Vxlancity) | - |
 
 ## 💬 Help
 
